@@ -40,8 +40,8 @@ jobs:
           curl https://raw.githubusercontent.com/george-gca/github-markdown-toc/main/gh-md-toc -o gh-md-toc
           chmod a+x gh-md-toc
           for file in ${ALL_CHANGED_FILES}; do
-            # Check if the file is a markdown file
-            if [[ "$file" != *.md ]]; then
+            # Check if the file is a markdown file with a TOC marker
+            if [[ "$file" != *.md ]] || ! grep -q '<!--ts-->' "$file"; then
               continue
             fi
             ./gh-md-toc --indent 2 --insert --no-backup --hide-footer $file
@@ -63,7 +63,7 @@ jobs:
           # be committed to main under the message "Auto update markdown TOC".
           npm ci
           for file in ${ALL_CHANGED_FILES}; do
-            if [[ "$file" != *.md ]]; then
+            if [[ "$file" != *.md ]] || ! grep -q '<!--ts-->' "$file"; then
               continue
             fi
             npx prettier --write "$file"
