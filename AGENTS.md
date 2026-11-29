@@ -2,6 +2,18 @@
 
 **This file is the authoritative entry point for coding agents working in this repo.** Read it before making any change. It is intentionally short and tool-neutral; it links to the one place each longer-form fact lives.
 
+## Site-specific notes (`hzeristo-page`)
+
+This repository is Ruize Song (`Hzeristo`)'s personal academic site built from the `al-folio` v1.x starter:
+
+- **Deployment URL & baseurl**: `https://hzeristo.github.io/hzeristo-page` (`baseurl: /hzeristo-page` in `_config.yml`, not `/al-folio`). Local dev server serves at `http://localhost:4000/hzeristo-page/`.
+- **Active sections**: `about` (`_pages/about.md`), `blog` (`_pages/blog.md`, `_posts/`), `publications` (`_pages/publications.md`, `_bibliography/papers.bib`), and `projects` (`_pages/projects.md`, `_projects/`). CV is currently disabled (`al_folio.features.cv.enabled: false`).
+- **CI fixtures vs. public content**: Keep `_posts/`, `_projects/`, `_data/`, and `_bibliography/papers.bib` free of upstream template demos. Integration tests (`unit-tests.yml`) inject demo posts and bibliography from `test/fixtures/` via `test/lib/integration_build.sh`. Keep `test/fixtures/` and the assets they reference (`assets/bibliography/2018-12-22-distill.bib`, `assets/plotly/demo.html`, `assets/img/rhino.png`, `assets/html/relativity.html`, `assets/pdf/example_pdf.pdf`, `assets/img/publication_preview/*`) intact.
+- **Empty bibliography caveat**: Keep `_bibliography/papers.bib` as a valid BibTeX file (with YAML front matter and at least a `@string{...}` macro) until real entries are added so `jekyll-scholar` builds cleanly.
+- **Active CI gates**: `deploy.yml`, `unit-tests.yml` (`npm run lint:style-contract` + 7 integration scripts), `prettier.yml` (`npx prettier . --check`, `printWidth: 150`), `upgrade-check.yml`, and `broken-links-site.yml`.
+
+## Upstream `al-folio` v1.x architecture
+
 `al-folio` v1.x is a **thin Jekyll starter, not a theme**. This repo owns starter wiring, example content, docs, and cross-plugin tests. All runtime — layouts, includes, Sass, Liquid tags, filters, feature JS — lives in versioned gems published under [`al-org-dev`](https://github.com/al-org-dev).
 
 ## Route your change
@@ -41,7 +53,7 @@ Read [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md#failure-modes-that-produce-no
 
 1. **Features fail silently.** A feature renders only when its gem is loaded _and_ its flag is on _and_ the page opts in. Otherwise the Liquid tag emits an empty string — no warning, no error.
 2. **`Gemfile` and `_config.yml` are two lists that must agree.** A plugin in only one of them is inert. Adding or removing a plugin means editing both. Repo dirs use hyphens (`al-folio-core`); gem/plugin ids use underscores (`al_folio_core`).
-3. **This repo's effective baseurl is `/al-folio`.** `_config.yml` already sets it, so a plain `bundle exec jekyll build` is correct — that is what `deploy.yml`, `broken-links-site.yml` and `axe.yml` run. Passing `--baseurl /al-folio` is redundant but harmless; blanking the baseurl out is what renders the site unstyled with broken links. Dev server is at `http://localhost:4000/al-folio/`.
+3. **This repo's effective baseurl is `/hzeristo-page` (upstream default was `/al-folio`).** `_config.yml` already sets it, so a plain `bundle exec jekyll build` is correct — that is what `deploy.yml` runs. Blanking the baseurl out locally renders the site unstyled with broken links. Dev server is at `http://localhost:4000/hzeristo-page/`.
 
 ## Validated local command set
 

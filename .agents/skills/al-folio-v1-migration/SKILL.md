@@ -1,3 +1,11 @@
+---
+name: al-folio-v1-migration
+description: >-
+  Migrate an existing customized al-folio fork to v1.x, audit plugin overrides,
+  and verify upgrade compatibility. Use when upgrading from v0.x or resolving
+  override drift.
+---
+
 # al-folio v1 Migration
 
 Use this skill when a user asks an agent to migrate an existing customized al-folio fork to v1.x.
@@ -39,4 +47,4 @@ Commit `.al-folio-overrides.yml` when the site intentionally keeps local overrid
 
 ## Handoff
 
-Report removed stale runtime files, retained local overrides, unresolved visual differences, and exact validation commands.
+Summarize migrated files, removed stale overrides, audit findings, and build verification results.

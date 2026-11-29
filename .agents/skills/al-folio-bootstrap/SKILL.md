@@ -1,3 +1,11 @@
+---
+name: al-folio-bootstrap
+description: >-
+  Create, configure, or personalize an al-folio v1.x website while preserving
+  thin-starter boundaries. Use when updating site configuration, data files,
+  content collections, or running site build validations.
+---
+
 # al-folio Bootstrap
 
 Use this skill when a user asks an agent to create, configure, or personalize a new al-folio v1.x website.
@@ -17,8 +25,9 @@ Use this skill when a user asks an agent to create, configure, or personalize a 
 ```bash
 npm ci
 npm run lint:prettier
+npm run lint:style-contract
 bundle exec al-folio upgrade audit --no-fail
-bundle exec jekyll build --baseurl /al-folio
+bundle exec jekyll build
 ```
 
 ## Routing

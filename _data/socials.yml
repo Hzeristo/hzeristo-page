@@ -2,7 +2,7 @@
 # 完整字段列表：https://george-gca.github.io/jekyll-socials/
 
 # --- 联系方式 ---
-email: haydenshui@gmail.com # ← 请改为你的邮箱
+email: haydenshui@gmail.com
 # cv_pdf: /assets/pdf/cv.pdf # 可选：CV PDF 下载路径
 
 # --- 学术平台（按需取消注释并填写）---
@@ -15,7 +15,7 @@ email: haydenshui@gmail.com # ← 请改为你的邮箱
 # dblp_url:
 
 # --- 代码 / 社交（按需取消注释并填写）---
-github_username: Hzeristo # ← 请改为你的 GitHub 用户名
+github_username: Hzeristo
 # gitlab_username:
 # linkedin_username:
 # x_username: # 原 Twitter
