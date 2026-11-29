@@ -3,9 +3,9 @@
 # -----------------------------------------------------------------------------
 
 title: hzeristos personal page # 站点标题；留 blank 则使用下方姓名
-first_name: Ruize # ← 请改为你的名字
+first_name: Ruize
 middle_name: # 可选：中间名
-last_name: Song # ← 请改为你的姓氏
+last_name: Song
 contact_note: >
   Email is preferred.
 description: > # 站点简介，用于 SEO 与页面 meta
@@ -75,7 +75,7 @@ al_folio:
     allow_remote_loader: false
   features:
     cv:
-      enabled: true
+      enabled: false
     distill:
       enabled: true
   compat:
@@ -229,7 +229,6 @@ exclude:
   - lighthouse_results/
   - package.json
   - package-lock.json
-  - _pages/about_einstein.md
   - purgecss.config.js
   - README.md
   - readme_preview/
@@ -237,6 +236,7 @@ exclude:
   - migrations/
   - test/
   - vendor
+  - worksite/
 keep_files:
   - CNAME
   - .nojekyll
@@ -331,7 +331,7 @@ jekyll-archives:
       year: "/blog/:year/"
       tags: "/blog/:type/:name/"
       categories: "/blog/:type/:name/"
-display_tags: [] # tags shown on the blog index; add tags from your posts as needed
+display_tags: [coding-agent, harness-engineering] # tags shown on the blog index
 display_categories: [] # categories shown on the blog index
 
 # -----------------------------------------------------------------------------
@@ -677,9 +677,10 @@ third_party_libraries:
 # Get external JSON data
 # -----------------------------------------------------------------------------
 
-jekyll_get_json:
-  - data: resume
-    json: assets/json/resume.json # it can also be an url
+jekyll_get_json: []
+# Uncomment when adding a JSON Resume at assets/json/resume.json:
+#   - data: resume
+#     json: assets/json/resume.json # it can also be an url
 
 jsonresume:
   - basics
